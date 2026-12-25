@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KH-930 + KR-850 Stitch Library | Softwear Lab</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Interactive Brother KH-930 + KR-850 machine-knitting stitch library with SVG example swatches, bit-exact 1-bit KH-930 charts, and technical bed diagrams.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+
+  <!-- Early Theme & Embed Detection (prevents flash) -->
+  <script>
+    (function () {
+      let theme = 'dark';
+      try {
+        theme = localStorage.getItem('theme') || sessionStorage.getItem('theme') ||
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('embed') === '1' || window.self !== window.top) {
+          document.documentElement.setAttribute('data-embed', 'true');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-embed', 'true');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="tokens.css?v=3">
+  <link rel="stylesheet" href="style.css?v=1">
+
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="26bbc811-1931-4583-ba8a-31b474a0b76c" data-domains="softwear-lab.github.io"></script>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Standalone Compact Header (hidden when embedded in softwear-lab.github.io hub) -->
+    <header class="app-header">
+      <div class="logo-container">
+        <span class="logo-mark" aria-hidden="true">
+          <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </span>
+        <h1>stitch-library</h1>
+        <span class="header-pill">KH-930 + KR-850</span>
+        <div class="header-right-controls">
+          <a href="https://softwear-lab.github.io/" class="header-hub-link" title="Back to Softwear Lab Hub" data-i18n="hubLink">softwear.lab</a>
+          <button type="button" class="lang-toggle-btn" id="lang-toggle-btn" aria-label="Switch language" title="Switch language (EN / PL)">EN</button>
+          <button type="button" class="icon-btn theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
+            <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="library-shell">
+
+      <!-- Top Hero / Filter Toolbar -->
+      <section class="toolbar-bar" aria-label="Stitch library filters">
+        <div class="toolbar-intro">
+          <div class="toolbar-title-row">
+            <span class="prompt-prefix" aria-hidden="true">&gt;_</span>
+            <h2 class="toolbar-title" data-i18n="heroTitle">Brother KH-930 + KR-850 Stitch Library</h2>
+            <span class="count-badge" id="stitch-count-badge">14</span>
+          </div>
+          <p class="toolbar-sub" data-i18n="heroSubtitle">
+            Original-electronics stitch recipes, SVG texture swatches, technical bed diagrams, and downloadable 1-bit KH-930 charts.
+          </p>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="filter-pills" role="tablist" aria-label="Filter stitches by bed setup">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true" data-i18n="filterAll">All</button>
+            <button type="button" class="filter-pill" data-filter="double-bed" role="tab" aria-selected="false" data-i18n="filterDouble">Double-Bed (KR-850)</button>
+            <button type="button" class="filter-pill" data-filter="single-bed" role="tab" aria-selected="false" data-i18n="filterSingle">Single-Bed (KH-930)</button>
+            <button type="button" class="filter-pill" data-filter="electronic" role="tab" aria-selected="false" data-i18n="filterChart">1-Bit Charts</button>
+          </div>
+
+          <label class="search-box" aria-label="Search stitches">
+            <svg class="sl-icon sl-icon-sm search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="stitch-search" placeholder="Search stitch, ROM #, tuck, rib..." autocomplete="off" data-i18n-placeholder="searchPlaceholder">
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </label>
+        </div>
+      </section>
+
+      <!-- Swatch Card Grid -->
+      <section class="swatch-grid" id="swatch-grid" aria-live="polite"></section>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="empty-state">
+        <p data-i18n="emptyState">No stitches match your filter. Try clearing the search or switching categories.</p>
+        <button type="button" class="btn-secondary" id="btn-reset-filters" data-i18n="resetFilters">Reset filters</button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Stitch Detail Modal -->
+  <dialog id="stitch-modal" class="stitch-modal" aria-labelledby="modal-stitch-title">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-badges" id="modal-badges"></div>
+          <h2 id="modal-stitch-title" class="modal-title"></h2>
+          <p id="modal-stitch-subtitle" class="modal-subtitle"></p>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn" id="btn-prev-stitch" aria-label="Previous stitch" title="Previous stitch (←)">
+            <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-next-stitch" aria-label="Next stitch" title="Next stitch (→)">
+            <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button type="button" class="icon-btn modal-close-btn" id="btn-close-modal" aria-label="Close stitch guide" title="Close (Esc)">
+            <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="modal-body">
+        <!-- Left / Top Visual Stage -->
+        <div class="modal-visual-pane">
+          <div class="visual-tabs" id="visual-tabs" role="tablist"></div>
+          <div class="visual-stage" id="visual-stage"></div>
+          <div class="download-bar" id="download-bar"></div>
+        </div>
+
+        <!-- Right / Bottom Full Knitting Guide -->
+        <article class="modal-guide-pane" id="modal-guide-content"></article>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="sl-toast" id="sl-toast" role="status" aria-live="polite"></div>
+
+  <script src="stitches-data.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
