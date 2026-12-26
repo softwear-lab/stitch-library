@@ -472,12 +472,23 @@
     });
   }
 
+  function isTrustedSoftwearOrigin(origin) {
+    if (origin === 'https://softwear-lab.github.io') return true;
+    if (window.location.origin && window.location.origin !== 'null' && origin === window.location.origin) return true;
+    if (window.location.protocol === 'file:' && origin === 'null') return true;
+    const isLocal = window.location.protocol === 'file:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+    return isLocal && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin);
+  }
+
   // Listen for theme & language sync from softwear-lab.github.io parent hub
   window.addEventListener('message', (event) => {
+    if (!isTrustedSoftwearOrigin(event.origin)) return;
     const msg = event.data;
     if (!msg || typeof msg !== 'object') return;
-    if (msg.type === 'theme-change' && msg.theme) applyTheme(msg.theme);
-    if (msg.type === 'lang-change' && msg.lang) applyLanguage(msg.lang);
+    if (msg.type === 'theme-change' && (msg.theme === 'light' || msg.theme === 'dark')) applyTheme(msg.theme);
+    if (msg.type === 'lang-change' && (msg.lang === 'en' || msg.lang === 'pl')) applyLanguage(msg.lang);
   });
 
   // Initialize
